@@ -79,13 +79,8 @@ def get_all_tasks() -> list[dict]:
 	conn = sqlite3.connect(db_path)
 	conn.row_factory = sqlite3.Row
 
-	cur = conn.cursor()
-
 	try:
-		conn.execute("""
-				SELECT * FROM tasks;
-		""")
-		rows = cur.fetchall()
+		rows = conn.execute("SELECT * FROM tasks").fetchall()
 	finally:
 		conn.close()
 

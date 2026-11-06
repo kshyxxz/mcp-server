@@ -2,7 +2,11 @@ from typing import Literal
 from uuid import uuid4
 
 from fastmcp import FastMCP
-from mcp_server.database import get_all_tasks, save_task, update_task_status
+from mcp_server.database import (
+	get_all_tasks,
+	save_task,
+	update_task_status as update_task_status_in_database,
+)
 
 mcp = FastMCP("MCP SERVER ACL")
 
@@ -41,7 +45,7 @@ def update_task_status(task_id:str, status:Literal["to do", "in progress", "done
 	This function updates the status of a specific task based on the ID
 	"""
 
-	return update_task_status(task_id, status)
+	return update_task_status_in_database(task_id, status)
 
 if __name__ == "__main__":
 	mcp.run(transport="http", port=8000)
